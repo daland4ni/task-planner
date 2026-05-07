@@ -1,12 +1,21 @@
 const express = require('express');
 const cors = require('cors');
+require('dotenv').config();
+const mongoose = require('mongoose');
+
+const authRoutes = require('./routes/authRoutes');
+
+mongoose.connect(process.env.MONGO_URI)
+.then(() => console.log("MongoDB connected"))
+.catch((err) => console.log("MongoDB connection error: ", err));
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use("/api/auth", authRoutes);
 
-app.get("/",(req,res) => {
+app.get("/", (req, res) => {
     res.send("API is running!");
 });
 
